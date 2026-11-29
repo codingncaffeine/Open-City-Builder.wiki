@@ -1,1 +1,15 @@
-Welcome to the Open-City-Builder wiki!
+# Open City Builder
+
+Open City Builder is a decompilation of a classic 2003 city-building game, rebuilt in C++ so that it runs natively on Linux at any window size and can later be modified. The project contains no game data: playing it needs your own copy of the original game.
+
+This wiki holds the technical material. The repository README covers what the project is, its status, and how to build and run it.
+
+## Pages
+
+- [[Building on Linux]]: dependencies, build scripts, running against your game folder.
+- [[Architecture]]: how the native game is put together.
+- [[Graphics Settings]]: the Graphic Options dialog and the rules file behind it.
+- [[Keyboard Map]]: the game's key bindings, grouped by view.
+- [[Testing]]: unit tests, scripted runs against saved cities, and the end-of-session gate.
+- [[Roadmap]]: the phases of the project in plain words.
+- [[Modding]]: what is planned for modding.
