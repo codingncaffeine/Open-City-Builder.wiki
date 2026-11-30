@@ -6,7 +6,6 @@ The game code is a C++20 decompilation of the PC release, version 1.1.641, and t
 
 The project got off the ground with the help of [DeSCAi4](https://github.com/CadenKalez/DeSCAi4) by CadenKalez and contributors (GPLv3); their README is kept as `native/UPSTREAM-README.md`.
 
-An earlier route, a byte-exact rewrite of the PC release that a loader swapped into the original program, was retired in favor of playability. Its sources remain under `src/`, `hook/`, and `tools/`; the compare and inventory tools are still used.
 
 ## Source layout
 
