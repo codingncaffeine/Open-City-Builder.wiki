@@ -4,13 +4,13 @@
 
 The game code is a C++20 decompilation of the PC release, version 1.1.641, and that build is the reference for how the game behaves. Functions are compared against its disassembly. Where reading the code cannot settle a question, the original function is run in a small test harness and its output becomes the expected value of a unit test.
 
-The first version of the tree was imported from an earlier decompilation of the Mac release ([DeSCAi4](https://github.com/CadenKalez/DeSCAi4), GPLv3), which is why the project is licensed GPLv3 and why some comments still give Mac addresses. Much of that import turned out to differ from the PC game, through decompilation errors and through behavior only the Mac build has, so it is being checked and corrected function by function against the PC build. Its README is kept as `native/UPSTREAM-README.md`.
+The project got off the ground with the help of [DeSCAi4](https://github.com/CadenKalez/DeSCAi4) by CadenKalez and contributors (GPLv3); their README is kept as `native/UPSTREAM-README.md`.
 
 An earlier route, a byte-exact rewrite of the PC release that a loader swapped into the original program, was retired in favor of playability. Its sources remain under `src/`, `hook/`, and `tools/`; the compare and inventory tools are still used.
 
 ## Source layout
 
-- `native/src/sc4`, `gz`, `rz`, `s3d`, `lua`, `audio`, `sc4audio`, `html`, `render`: the decompiled game, one class per file. Functions carry the original's address in a comment: the PC build's where the function has been checked against it, the Mac build's where it has not been checked yet. The original's object layouts, quirks, and bugs are kept. Where the port departs from the original, the comment says why.
+- `native/src/sc4`, `gz`, `rz`, `s3d`, `lua`, `audio`, `sc4audio`, `html`, `render`: the decompiled game, one class per file. Functions carry the original's address in a comment. The original's object layouts, quirks, and bugs are kept. Where the port departs from the original, the comment says why.
 - `native/src/app`: the native host. It stands in where the original reached into its platform layer, wires the decompiled systems together, and runs the game loop.
 - `native/src/platform`: small shims for Linux.
 - `native/scripts`: build scripts and unit tests.

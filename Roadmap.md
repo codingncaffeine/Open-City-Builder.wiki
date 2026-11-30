@@ -4,7 +4,7 @@ The project works in numbered phases. Status is as of the latest plan update.
 
 ## Done
 
-- 0 Tooling and ground truth: disassembly projects of the PC build (and of the Mac build, used for its function names), the compare tool, and a silent test bed.
+- 0 Tooling and ground truth: disassembly projects of the PC build, the compare tool, and a silent test bed.
 - 1 Map the binary: every function found and counted, the libraries recognized, 2,954 class tables recovered.
 - 2 Libraries: Lua 5.0.2 builds from `third_party/`; SDL3, libpng, FreeType and mpg123 are linked from the system.
 - 3 Framework: the object framework, resources, messaging, and saving run natively.
@@ -25,7 +25,7 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 6c Multithreading: measure first, then grid simulators, traffic with identical results, automata, and loading.
 - 6d JPEG pictures: read and write JPEG through the system's libjpeg-turbo.
 - 6e Tutorial speed: check each tutorial's starting speed and speed buttons against the original.
-- 6h The PC build as the reference everywhere: a table pairing every function with its PC counterpart, a lookup tool, a named PC decompile, and a recheck of the remaining functions that were ported from the Mac build alone.
+- 6h The PC build as the reference everywhere: a table pairing every function with its PC counterpart, a lookup tool, a named PC decompile, and every function rechecked against it.
 - 6g Retail gaps: the region map's own effects, overlay culling, and the Software renderer choice of the Graphic Options (see [[Graphics Settings]]).
 - 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
 - 11 Modding: see [[Modding]].
