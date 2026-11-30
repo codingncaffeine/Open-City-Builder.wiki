@@ -4,7 +4,7 @@ The project works in numbered phases. Status is as of the latest plan update.
 
 ## Done
 
-- 0 Tooling and ground truth: disassembly projects of the PC and Mac builds, the compare tool, and a silent test bed.
+- 0 Tooling and ground truth: disassembly projects of the PC build (and of the Mac build, used for its function names), the compare tool, and a silent test bed.
 - 1 Map the binary: every function found and counted, the libraries recognized, 2,954 class tables recovered.
 - 2 Libraries: Lua 5.0.2 builds from `third_party/`; SDL3, libpng, FreeType and mpg123 are linked from the system.
 - 3 Framework: the object framework, resources, messaging, and saving run natively.
@@ -17,7 +17,7 @@ The project works in numbered phases. Status is as of the latest plan update.
 
 ## In progress
 
-- 6f Upstream audit: a sweep of every host answer that returned a placeholder, compared against the original's code. So far it has fixed demand and census, growth, lots, the camera, region writes, the model maker, and the Graphic Options rules, among others. Next are the region screen's answers and a comparison against the upstream decompilation.
+- 6f Upstream audit: every host answer that returned a placeholder, and every function still in the form it was imported in, compared against the PC build. Fixes so far include demand and census, growth, lots, the camera, the model maker, the Graphic Options rules, the advisors' messages, disaster locations, the mini-map, text wrapping and font widths, drop-down lists, keyboard handling, and image loading.
 - 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. Text is still soft at fractional scales.
 
 ## Planned
@@ -25,6 +25,7 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 6c Multithreading: measure first, then grid simulators, traffic with identical results, automata, and loading.
 - 6d JPEG pictures: read and write JPEG through the system's libjpeg-turbo.
 - 6e Tutorial speed: check each tutorial's starting speed and speed buttons against the original.
+- 6h The PC build as the reference everywhere: a table pairing every function with its PC counterpart, a lookup tool, a named PC decompile, and a recheck of the remaining functions that were ported from the Mac build alone.
 - 6g Retail gaps: the region map's own effects, overlay culling, and the Software renderer choice of the Graphic Options (see [[Graphics Settings]]).
 - 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
 - 11 Modding: see [[Modding]].
