@@ -14,10 +14,12 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 6a and 6b: gaps found while playing, and unported code the game reaches, were closed.
 - 7 Standalone: the native build is the game; it builds from this repository's sources and needs only the player's data.
 - 8 Native Linux: SDL3 and OpenGL 3.3, 64-bit; the original's saved cities load, play, and save back.
+- 6f Upstream audit: every host answer that returned a placeholder, and every function still in the form it was imported in, was compared against the PC build. Fixes include demand and census, growth, lots, the camera, the model maker, the Graphic Options rules, the advisors' messages, disaster locations, the mini-map, text wrapping and font widths, drop-down lists, keyboard handling, and image loading.
+- 6g Retail gaps: overlay culling, the Software renderer choice of the Graphic Options (see [[Graphics Settings]]), zoning modifiers, preview textures, the region airport, and saves the PC game opens.
 
 ## In progress
 
-- 6f Upstream audit: every host answer that returned a placeholder, and every function still in the form it was imported in, compared against the PC build. Fixes so far include demand and census, growth, lots, the camera, the model maker, the Graphic Options rules, the advisors' messages, disaster locations, the mini-map, text wrapping and font widths, drop-down lists, keyboard handling, and image loading.
+- 6h The PC build as the reference: every port function is paired with its PC counterpart and checked against it. Built so far: the pairing table (about 7,800 port functions paired, checked against a hand-confirmed set and against functions that share unique strings and IDs), a lookup tool, a PC decompile with the recovered names applied, and a report that compares each paired function's constants with the PC version. Fixes from it so far: the park manager now runs (park budgets, run-down parks when funding is low, zoo escapes), earthquakes play their rumble sounds, the day and night clock and right-drag scrolling use the game's own tuning values, a new city's power grid is saved under the PC game's id, and two more tuning values are now read from the game data, so mods that change them take effect.
 - 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. Text is still soft at fractional scales.
 
 ## Planned
@@ -25,8 +27,6 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 6c Multithreading: measure first, then grid simulators, traffic with identical results, automata, and loading.
 - 6d JPEG pictures: read and write JPEG through the system's libjpeg-turbo.
 - 6e Tutorial speed: check each tutorial's starting speed and speed buttons against the original.
-- 6h The PC build as the reference everywhere: a table pairing every function with its PC counterpart, a lookup tool, a named PC decompile, and every function rechecked against it.
-- 6g Retail gaps: the region map's own effects, overlay culling, and the Software renderer choice of the Graphic Options (see [[Graphics Settings]]).
 - 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
 - 11 Modding: see [[Modding]].
 - 12 Our own content set: buildings, props, textures, interface, sounds, and music of our own design, so the game can run without the original data.
