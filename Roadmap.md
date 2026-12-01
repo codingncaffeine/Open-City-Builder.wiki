@@ -21,11 +21,11 @@ The project works in numbered phases. Status is as of the latest plan update.
 
 ## In progress
 
+- 6c Multithreading: runs can now be repeated exactly (the same city and days give the same save file), which is how threaded work is checked. Measured on the largest test city, the simulation is light (about 2 ms per simulated day); the long waits were elsewhere. Done so far: the game's background model loader (a zoom or rotation change loads the area around the view first instead of the whole city), and saves that compress their records on worker threads with the same file as before. Left: the save's thumbnail pass, opening a city, model files read on worker threads, traffic's passes.
 - 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. Text is still soft at fractional scales.
 
 ## Planned
 
-- 6c Multithreading: measure first, then grid simulators, traffic with identical results, automata, and loading.
 - 6d JPEG pictures: read and write JPEG through the system's libjpeg-turbo.
 - 6e Tutorial speed: check each tutorial's starting speed and speed buttons against the original.
 - 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
