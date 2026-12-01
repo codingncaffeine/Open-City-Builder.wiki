@@ -11,6 +11,7 @@ The repository holds no game data, art, sound, text, or executable code from the
 - libepoxy (OpenGL loading)
 - FreeType
 - libpng
+- libjpeg (libjpeg-turbo)
 - libmpg123
 - FFmpeg, optional: the intro movies play when it is installed
 

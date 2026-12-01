@@ -36,7 +36,7 @@ Early in the port, many seams were answered by generated placeholders that retur
 
 - SDL3 provides the window, input, and audio device.
 - OpenGL 3.3 draws everything, loaded through libepoxy.
-- FreeType renders the game's fonts, libpng reads and writes PNG, libmpg123 decodes MP3 audio, and FFmpeg (optional) plays the intro movies.
+- FreeType renders the game's fonts, libpng reads and writes PNG, libjpeg-turbo reads and writes JPEG, libmpg123 decodes MP3 audio, and FFmpeg (optional) plays the intro movies.
 - The game's own sound engine, with its reverb and filters, runs on top of the audio device.
 - Lua 5.0.2 is built from `third_party/`, since the game's scripts expect that version.
 
