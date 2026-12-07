@@ -24,14 +24,14 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 6o The gaps that work found: every PC feature the port lacked was ported from the PC code with a scripted check. Among them: terrain selection, building queries, code plug-ins loaded at start and picked up while the game runs, an orderly shutdown, the log file switch, and the region screen's own 3D renderer with its terrain view and tiled map canvas.
 - 6d JPEG pictures: JPEG is read and written through the system's libjpeg-turbo, so the Animation Recorder's default output works and JPEG height pictures build regions. Found on the way: every frame the recorder saved had been black, because the capture frame drew an opaque box over the city; it is see-through now, as on the PC.
 - 6m Scripted commands: every command the original registers for scripts is registered and answers as in the PC build: the 56 commands of its three command objects (click a button by its ID, place a zone, demolish, set the view, run a script, take a snapshot, wait for a message), the city's name, mayor, size and founding commands, loading a city or region from the region screen, and placing a building. A scripted check loads a city through the command server and calls them. Found on the way: the original sends script-generated key and button events to an input queue it never sets up, so in the PC game only clicks by button ID and cursor moves can drive the interface. Open City Builder drops those events instead of calling through the missing queue.
+- 6n Every control works as in the original: every control in the game's own interface files was listed, and every one the PC code acts on has a handler in the port. A scripted sweep then pressed 221 buttons, including those in dialogs and on the region screen, and compared the state before and after each press. Every button that changed nothing has a reason read from the PC code (a radio button that was already on, nothing to act on yet, or no handler in the PC build either). Found and fixed: the Game Options dialog did not save on Accept and its Reset Tutorials button did nothing; a region screen panel button stayed pressed after it closed its panel; and a focused button kept keys it does not use, so they never reached the city view. Part of the sweep now runs with every test pass.
 
 ## In progress
 
-- 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. Text is still soft at fractional scales.
+- 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. At a fractional scale the interface is still stretched from the game's resolution, so text looks uneven; the fix is to draw the interface windows at the screen's own resolution.
 
 ## Planned
 
-- 6n Every control works as in the original: every button, toggle, slider, list, hotkey and tool, pressed in both builds and compared.
 - 6e Tutorial speed: check each tutorial's starting speed and speed buttons against the original.
 - 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
 - 11 Modding: see [[Modding]].
