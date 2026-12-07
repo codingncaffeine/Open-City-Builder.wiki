@@ -26,11 +26,11 @@ The project works in numbered phases. Status is as of the latest plan update.
 
 ## In progress
 
+- 6m Scripted commands: the 56 commands of the original's three command objects (click a button by its ID, place a zone, demolish, set the view, run a script, take a snapshot, wait for a message) are ported and registered; a script run that calls each one comes next. Found on the way: the original sends script-generated key and button events to an input queue it never sets up, so in the PC game only clicks by button ID and cursor moves can drive the interface. Open City Builder drops those events instead of calling through the missing queue.
 - 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. Text is still soft at fractional scales.
 
 ## Planned
 
-- 6m Scripted commands: the about 70 named commands the original registers for its scripts and test harness (click a button, place a zone, load a city, set the mayor's name).
 - 6n Every control works as in the original: every button, toggle, slider, list, hotkey and tool, pressed in both builds and compared.
 - 6e Tutorial speed: check each tutorial's starting speed and speed buttons against the original.
 - 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
