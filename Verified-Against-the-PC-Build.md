@@ -52,6 +52,10 @@ Together these fix the size every model has on screen at each zoom, so the city 
 - The three speed buttons and the pause button are redrawn only when the simulator reports a pause or speed change, or when a speed button is pressed, and the view takes its simulator only after the city has started. Same code (0x007e59b0, its callers 0x007f53c0 and 0x007f1c10, and 0x007ed0f0).
 - The Route Query button runs the traffic query command and is enabled when the city is established. Same code (0x007f4690, 0x007ebf30, 0x007edeb0).
 - Clicking the 24-hour clock does nothing; the PC build reads that button only for its hover tip. Same code (0x007ea810, and no case for it in 0x007f4690).
+- The Game Options dialog saves the preferences when it is accepted, and its Reset Tutorials button asks first and then resets the tutorial cities. Same code (0x0076b110).
+- On the region screen, clicking the button of the open panel closes the panel and leaves all three panel buttons unpressed. Same code (0x007abdf0).
+- A button or a list box with the keyboard focus passes on the keys it does not use, and the answer of the window it passes them to decides whether the key goes further up, so Escape still reaches the city view. Same code (0x009b16b0, 0x009b1722, 0x009ced39).
+- After the Move In dialog of My Sim closes, the keyboard focus goes back to the window that had it before, and Escape then ends the move-in tool. Same code (0x0076e830, 0x00775cc0).
 
 ## Every PC function accounted for
 
