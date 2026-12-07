@@ -47,6 +47,12 @@ Together these fix the size every model has on screen at each zoom, so the city 
 - The answers of the three command objects (0x005c8b30, 0x005c5380, 0x005c7180) and of the city's seven commands (0x0045c1a0), including which parameters each reads and when it answers with an error status. Same code.
 - Placing a building by script (0x0069cd8b) reads the building type and two numbers and hands them on as the PC build does, including where the second number goes. Same code.
 
+## Controls
+
+- The three speed buttons and the pause button are redrawn only when the simulator reports a pause or speed change, or when a speed button is pressed, and the view takes its simulator only after the city has started. Same code (0x007e59b0, its callers 0x007f53c0 and 0x007f1c10, and 0x007ed0f0).
+- The Route Query button runs the traffic query command and is enabled when the city is established. Same code (0x007f4690, 0x007ebf30, 0x007edeb0).
+- Clicking the 24-hour clock does nothing; the PC build reads that button only for its hover tip. Same code (0x007ea810, and no case for it in 0x007f4690).
+
 ## Every PC function accounted for
 
 All 14,711 functions of the PC build that carry no name have been identified and tied to the port's code, or answered with a reason. How that was done is on [[Identifying Functions]].
