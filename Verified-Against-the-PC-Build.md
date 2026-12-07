@@ -8,6 +8,14 @@ Three kinds of check appear below:
 - Same code: the PC function was read instruction by instruction next to the port's function, and every branch and formula matches.
 - Same result: both builds were run on the same input and their output was compared (pictures, saved files).
 
+## The Steam and GOG releases
+
+Both releases carry the same game, version 1.1.641, linked on 2010-06-11.
+
+- The program: every section of the Steam copy's program file (code, data, resources) is identical to the GOG copy's, byte for byte. The Steam copy adds one section, Steam's DRM wrapper, which starts first and then runs the same program. Everything on this page checked against the GOG program therefore holds for the Steam program too.
+- The game data: all shared files are identical, byte for byte, apart from the graphics rules. The other differences between the installs are installer and launcher files, and how the language files are laid out. The Steam English language file is identical to the GOG one.
+- Graphics Rules.sgr differs in two rules. GOG matches the rule for old Radeon cards (slow partial depth copies) against `*ATI*` where Steam matches `*Radeon*`, and GOG adds `AMD*` to the cards that get the higher default settings. With the Steam file, a modern AMD card is not counted as a fast card and starts on lower default settings, and a card whose name contains a number such as 7900 or 9700 can fall under the old Radeon rule. The port reads the rules file from the player's own game folder, so it follows whichever release the player has.
+
 ## Camera and zoom
 
 - Pixels per map cell at each zoom level: 8, 16, 32, 73 and 146. Identical data: the same five numbers appear four times in the PC program file.
