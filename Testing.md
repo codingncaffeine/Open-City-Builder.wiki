@@ -1,6 +1,6 @@
 # Testing
 
-Where the original's behavior is in doubt, the original is the reference. The tests exist to catch both wrong values and memory faults in ported code.
+Where the original's behavior is in doubt, the original is the reference. [[Verified Against the PC Build]] lists what has been checked against it directly. The tests exist to catch both wrong values and memory faults in ported code.
 
 ## Unit tests
 

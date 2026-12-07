@@ -11,6 +11,7 @@ This wiki holds the technical material. The repository README covers what the pr
 - [[Graphics Settings]]: the Graphic Options dialog and the rules file behind it.
 - [[Keyboard Map]]: the game's key bindings, grouped by view.
 - [[Testing]]: unit tests, scripted runs against saved cities, and the end-of-session gate.
+- [[Verified Against the PC Build]]: what has been checked against the PC game, and how (identical data, same code, same result).
 - [[Identifying Functions]]: how the PC build's unnamed functions were identified and tied to the native code.
 - [[Roadmap]]: the phases of the project in plain words.
 - [[Modding]]: what is planned for modding.
