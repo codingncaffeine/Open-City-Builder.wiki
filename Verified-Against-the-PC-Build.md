@@ -41,6 +41,12 @@ Together these fix the size every model has on screen at each zoom, so the city 
 - The PC game opens cities saved by the port, and a whole region the port made from a height picture, and plays them.
 - Same result: opening a city and saving it again without playing gives back the same records, and a run repeated on the same city for the same number of days produces the same save file.
 
+## Scripted commands
+
+- Every command name and ID the PC build registers for scripts matches the port's: the three command objects (0x005c48e0, 0x005c45a0, 0x005c3fe0), the city (0x0045bd20), the region screen (0x007b1900) and the building simulator (0x0069d240). Same code: each name and ID was read from the PC start-up code.
+- The answers of the three command objects (0x005c8b30, 0x005c5380, 0x005c7180) and of the city's seven commands (0x0045c1a0), including which parameters each reads and when it answers with an error status. Same code.
+- Placing a building by script (0x0069cd8b) reads the building type and two numbers and hands them on as the PC build does, including where the second number goes. Same code.
+
 ## Every PC function accounted for
 
 All 14,711 functions of the PC build that carry no name have been identified and tied to the port's code, or answered with a reason. How that was done is on [[Identifying Functions]].
