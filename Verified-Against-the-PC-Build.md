@@ -56,6 +56,9 @@ Together these fix the size every model has on screen at each zoom, so the city 
 - On the region screen, clicking the button of the open panel closes the panel and leaves all three panel buttons unpressed. Same code (0x007abdf0).
 - A button or a list box with the keyboard focus passes on the keys it does not use, and the answer of the window it passes them to decides whether the key goes further up, so Escape still reaches the city view. Same code (0x009b16b0, 0x009b1722, 0x009ced39).
 - After the Move In dialog of My Sim closes, the keyboard focus goes back to the window that had it before, and Escape then ends the move-in tool. Same code (0x0076e830, 0x00775cc0).
+- While the view keeps moving (a held scroll, the U-Drive-It camera) the city's clock stands still until the view settles, then runs on. Seen in the PC build itself: edge-scrolling the Rush Hour Tutorial at full speed held the date for 15 seconds, while 20 seconds without scrolling moved it 10 days. Same code (the view's pause on scroll steps and camera moves, and the model loader's pause per load, 0x0048dae0 and 0x0048e170). The built-in mod City Keeps Running While the View Moves turns this off.
+- After a zoom change the model loader starts from the area on screen (the view's ground rectangle and its centre), so the buildings in view get the new zoom's models first. Same code (0x0048f660).
+- A held key's auto-repeats reach the windows marked as repeats, and a driving vehicle ignores them. Same code (0x0098b6e0, 0x00566c60).
 
 ## Every PC function accounted for
 
