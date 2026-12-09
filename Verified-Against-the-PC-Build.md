@@ -42,6 +42,16 @@ Together these fix the size every model has on screen at each zoom, so the city 
 - Same result: opening a city and saving it again without playing gives back the same records, and a run repeated on the same city for the same number of days produces the same save file.
 - Same code: the four functions that write a building's budget settings (PC 0x00691050, 0x00691100, 0x00692d50, 0x006911d0) give the building a property of its own before writing, so the shared building description is never changed. The port does the same, and a reopened city's power plant keeps its funding.
 
+- Same code: the function that writes a save's objects (PC 0x005d3de0) writes them a class at a time, in rounds. An object that is first referenced while other objects are being written goes into a later round, which reopens its class's record and adds to the end of it: the stream open (PC 0x005d2410) moves to the record's end when its last argument is false, and starts at the beginning only for the class table. A record that was already compressed is unpacked before it is added to (PC 0x00971178, 0x0096e6f4). Each object is stored with its size and a checksum of up to its first 250,000 bytes (PC 0x005d2f60). The port does all of this the same way.
+
+### Prop pox
+
+Prop pox is the community's name for props vanishing from a saved city, usually after plugins that change the game's own props were installed. The fix most players use, SC4Fix, replaces one PC function, the object writer at 0x005d3de0, with its own version. Read side by side, the two do every step above the same way. The difference is in how they walk their lists: the PC function looks up the next class and the next object before it writes the current one, and SC4Fix looks them up afterwards.
+
+Open City Builder's writer looks up the next object after each write, keeps every object it is saving referenced until the save has finished (an object cannot be freed and another made at its address mid-save), and numbers objects in the order they are written. A prop's saved data does not depend on its building description, so a plugin that changes a prop cannot change how an already saved prop reads back. A test writes 40 objects of one kind, closes and compresses their record, then adds one more from another object's write, and checks that every object reads back with its values.
+
+Whether the PC function's early lookup is what loses props has not been reproduced in the PC game yet. This section will say so when it has.
+
 ## Scripted commands
 
 - Every command name and ID the PC build registers for scripts matches the port's: the three command objects (0x005c48e0, 0x005c45a0, 0x005c3fe0), the city (0x0045bd20), the region screen (0x007b1900) and the building simulator (0x0069d240). Same code: each name and ID was read from the PC start-up code.
