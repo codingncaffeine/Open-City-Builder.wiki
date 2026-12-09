@@ -1,11 +1,32 @@
 # Modding
 
-Modding is planned (phase 11) and has not started. This page lists the intent only; none of it exists yet.
+Modding is under way (phase 11). Open City Builder reads the same plugin files as the original game, and it also has built-in versions of popular mods that you switch on in the game.
 
-- Import your own buildings and props from open formats.
-- Edit game rules as text.
-- A mod manager.
-- Native versions of the popular DLL mods for the original.
+## Plugin folders
+
+Plugin files (`.dat`, `.SC4Lot`, `.SC4Desc`, `.SC4Model` and the other database files) load from three folders, in this order:
+
+1. `Plugins` in the game's data folder.
+2. `~/SimCity 4/Plugins`, only if it exists. Mod installers written in Java, such as the Network Addon Mod's, install here on Linux when you keep their default location.
+3. `~/.local/share/open-city-builder/SimCity 4/Plugins` (or `$XDG_DATA_HOME/open-city-builder/SimCity 4/Plugins`), your own Plugins folder. It loads last, so its files win over the other two.
+
+Open City Builder never creates the second folder. Windows DLL mods do not load; the ones people use most are being written as built-in mods instead.
+
+## The Network Addon Mod
+
+Install the Network Addon Mod with its own installer, from its authors' site, and keep the default install location. The game finds it on the next start. Open City Builder does not include any of its files.
+
+## Built-in mods
+
+The Mods button in Play Options opens a list of the built-in mods by category: Fixes, City, Transportation and Cheats. Each one is off until you tick it, and mods with an amount have a slider. Auto Save, also in Play Options, saves the city every 5 to 60 minutes while the game runs.
+
+The typed cheat codes of the original keep working.
+
+## Planned
+
+- Native versions of the Network Addon Mod's DLL features.
+- Ideas from the Colossus Addon Mod as built-in mods.
+- Import your own buildings and props from open formats, and a mod manager.
 - Developer tools carried over from earlier phases: a lot editor, a property view, a Lua console, and debug displays.
 
 Related plans:
