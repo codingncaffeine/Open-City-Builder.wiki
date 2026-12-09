@@ -40,6 +40,7 @@ Together these fix the size every model has on screen at each zoom, so the city 
 
 - The PC game opens cities saved by the port, and a whole region the port made from a height picture, and plays them.
 - Same result: opening a city and saving it again without playing gives back the same records, and a run repeated on the same city for the same number of days produces the same save file.
+- Same code: the four functions that write a building's budget settings (PC 0x00691050, 0x00691100, 0x00692d50, 0x006911d0) give the building a property of its own before writing, so the shared building description is never changed. The port does the same, and a reopened city's power plant keeps its funding.
 
 ## Scripted commands
 
