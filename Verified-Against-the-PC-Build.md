@@ -52,6 +52,14 @@ Open City Builder's writer looks up the next object after each write, keeps ever
 
 The PC game was then run with the trigger players usually describe: a plugin that gives one of the game's own props (exemplar 0x69ad0000, used 118 times in the Rush Hour Tutorial) a time-of-day window, as timed-prop mods do. The city was opened, played at full speed, saved through the game's own Save button, closed and reopened, four times. The plugin was in effect: props of that kind placed during play were saved with its 8:00 to 20:00 window. The prop record was stored compressed in every save. In all four saves every object's stored checksum matched its bytes, every record's objects ran exactly to the record's end, and the object count the save lists for each of its 128 kinds matched the objects in that kind's record. Each save also opened again in the PC game. Prop pox did not appear in these runs, so this page cannot say what causes it in the PC game. Open City Builder's writer differs from the PC function only in the order described above, and the test above covers that path. Same result (both builds run).
 
+## Network Addon Mod
+
+Open City Builder does what NAM.dll does on Windows itself, from the DLL's published source, when a file named NAM.dll is in the Plugins folder. These checks compare it with the PC game running NAM 50 and the real DLL.
+
+- Crossings: a road, a diagonal road and a one-way road were drawn across each other in the same empty city in both builds. The PC game's save, opened in Open City Builder, holds the same piece, rotation and edge connections on all 27 network cells as Open City Builder's own drawing. Same result (both builds run).
+- Missing-DLL advice: NAM 50 advises players whose DLL is not the version it expects. With DLL 1.3.1 the PC game shows no such advice after establishing a city; with 1.4.2 it does. Open City Builder reports the version NAM 50 expects, so the advice stays quiet as it does with 1.3.1. Same result (both builds run).
+- Bridge far abutment clearance: with the DLL, a bridge may end one cell from an existing road (the bridge joins the road in a T); without it, the bridge is refused, as in the unpatched PC game. Same code: read from the DLL's source; checked in Open City Builder with and without the DLL.
+
 ## Scripted commands
 
 - Every command name and ID the PC build registers for scripts matches the port's: the three command objects (0x005c48e0, 0x005c45a0, 0x005c3fe0), the city (0x0045bd20), the region screen (0x007b1900) and the building simulator (0x0069d240). Same code: each name and ID was read from the PC start-up code.
