@@ -1,6 +1,6 @@
 # Open City Builder
 
-Open City Builder is a decompilation of a classic 2003 city-building game, rebuilt in C++ so that it runs natively on Linux at any window size and can later be modified. The project contains no game data: playing it needs your own copy of the original game.
+Open City Builder is a decompilation of a classic 2003 city-building game, rebuilt in C++ so that it runs natively on Linux at any window size and can later be modified. Windows and Mac builds will be available once the project reaches its pre-release. The project contains no game data: playing it needs your own copy of the original game.
 
 This wiki holds the technical material. The repository README covers what the project is, its status, and how to build and run it.
 
