@@ -79,6 +79,18 @@ Open City Builder does what NAM.dll does on Windows itself, from the DLL's publi
 - After a zoom change the model loader starts from the area on screen (the view's ground rectangle and its centre), so the buildings in view get the new zoom's models first. Same code (0x0048f660).
 - A held key's auto-repeats reach the windows marked as repeats, and a driving vehicle ignores them. Same code (0x0098b6e0, 0x00566c60).
 
+## Host answers (phase 17)
+
+- A neighbor deal reports each change of its amount, cost or state at once, and the monthly deal pass stamps an active deal with the current date, keeps a suspended or frozen deal until its suspension date plus the suspend (and freeze) days, and renews an expired deal for its old term starting that day. Same code (0x006cf5c0, 0x006cf960, 0x006d0e50).
+- While a road is dragged, a lot is placed or a city loads, keyboard input waiting in the queue is thrown away: typed characters and complete key presses go, held keys and lone key releases stay. Same code (0x009da98d, the canvas's 0x0098cdb0).
+- With Translucency off in the graphics options, window pictures load from their opaque versions where the game has one. Same code (0x006027c0, the render property preferOpaque).
+- Tunnel portals and bridge pieces are lit once when they are laid, from their vertex normals and the city's light. Same code (the network piece's FlipAndLight and the model processor's LightModel).
+- Advisor scripts placed as loose .lua files in the data or plug-in folders replace the game's script of the same name; a file that names no existing script is not used. Same code (0x005fc510, 0x005f8bb0).
+
+- The DrawPaths cheat (with the debug switches on) draws every road and track piece's paths as colored lines with arrowheads, and HidePaths removes them. Same code (0x00542f50, 0x00542fc0, the cheat at 0x0050dd40).
+- With -NetCommandGenerator:on the game takes commands over TCP, as a plain line or an HTTP POST, and answers with the result. The PC build writes its port number unswapped, so it listens on port 50020. Same code (0x0081e880 to 0x0081f450, 0x0081e7d0).
+- Importing Sims reads the families The Sims exported (UserData folders, Export/*.pub), takes each member's name, gender, sign and face, and lists them in MySims.dat. On Linux the game finds The Sims in the Wine prefix's registry, the way the PC build reads the Windows registry. Same code (0x0043b200, 0x0043bc40).
+
 ## Every PC function accounted for
 
 All 14,711 functions of the PC build that carry no name have been identified and tied to the port's code, or answered with a reason. How that was done is on [[Identifying Functions]].
