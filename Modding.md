@@ -6,11 +6,18 @@ Modding is under way (phase 11). Open City Builder reads the same plugin files a
 
 Plugin files (`.dat`, `.SC4Lot`, `.SC4Desc`, `.SC4Model` and the other database files) load from three folders, in this order:
 
-1. `Plugins` in the game's data folder.
+1. `Plugins` in the game folder, the installed copy the launcher found or you picked. For the Steam edition that is `steamapps/common/SimCity 4 Deluxe/Plugins` in your Steam library; for the GOG edition, `Plugins` in its install folder.
 2. `~/SimCity 4/Plugins`, only if it exists. Mod installers written in Java, such as the Network Addon Mod's, install here on Linux when you keep their default location.
 3. `~/.local/share/open-city-builder/SimCity 4/Plugins` (or `$XDG_DATA_HOME/open-city-builder/SimCity 4/Plugins`), your own Plugins folder. It loads last, so its files win over the other two.
 
+Put mods you download by hand in the third folder. It is always writable, Steam's "verify integrity of game files" never touches it, and it keeps your mods apart from the game's own files. On a Steam Deck it is `/home/deck/.local/share/open-city-builder/SimCity 4/Plugins`, the same for the AppImage and for any other Linux install.
+
 Open City Builder never creates the second folder. Windows DLL mods do not load; the ones people use most are being written as built-in mods instead.
+
+### Windows and macOS (builds in progress)
+
+- Windows: `Plugins` in the game folder, then `Documents\SimCity 4\Plugins`, the folder the original game uses, so an existing mod collection loads as it is.
+- macOS: `Plugins` in the game folder, then `~/Library/Application Support/Open City Builder/SimCity 4/Plugins`.
 
 ## The Network Addon Mod
 

@@ -1,0 +1,83 @@
+# Playing the Game
+
+Everything a player needs: what to have, how to install, how the first start finds your game, where your files are, and
+what to send when something goes wrong.
+
+## What you need
+
+Your own installed copy of the original PC game, version 1.1.641 (the current digital edition): the GOG edition, the
+Steam edition, or a disc install. On Linux it is usually installed through Steam (Proton), Lutris, Heroic, Bottles or plain
+Wine; any of these works. Open City Builder only reads that copy and never changes it.
+
+## Installing on Linux
+
+The packages come with the first pre-release:
+
+- the AUR package `open-city-builder-bin` (Arch and its relatives),
+- a `.deb` for Debian 12 and later and Ubuntu 22.04 and later,
+- a tarball for other distributions (unpack it anywhere and run `open-city-builder`), with a musl build for Alpine and
+  other musl systems,
+- an AppImage, one file that needs nothing installed, made for the Steam Deck.
+
+To build it yourself instead, see [[Building on Linux]].
+
+## Steam Deck
+
+1. In Desktop Mode, download the AppImage and make it executable (right click, Properties, Permissions, "Is executable").
+2. Start it once from Desktop Mode; it finds the game in your Steam library, on the internal drive or the SD card.
+3. To play in Game Mode, add the AppImage to Steam as a non-Steam game (Steam, Games, "Add a Non-Steam Game to My
+   Library").
+
+## The first start
+
+Start **Open City Builder** from your desktop's menu (or run `open-city-builder`). The launcher looks for your copy:
+
+- in every Steam library, including extra library folders and a Steam Deck's SD card,
+- in the Wine prefixes of Wine, Lutris, Heroic, Bottles and PlayOnLinux, and in Heroic's GOG installs.
+
+If it finds one copy, select it and press **Play**. If it finds none, press **Browse...** and pick the game's folder, the
+one that holds `SimCity_1.dat`. From then on the game starts straight away.
+
+The launcher uses the game's own dialog fonts, read from your copy, so it looks like the game's dialogs.
+
+### Changing the game folder
+
+Run `open-city-builder --choose-game`, or right click Open City Builder in your desktop menu and choose **Choose Game
+Folder**. The launcher opens again with every copy it finds.
+
+## Where your files are
+
+| What | Where |
+| --- | --- |
+| Saved regions and cities, preferences | `~/.local/share/open-city-builder/SimCity 4/` |
+| Your Plugins folder (mods) | `~/.local/share/open-city-builder/SimCity 4/Plugins/` |
+| Configuration log (hardware, the rules applied, the options) | `~/.local/share/open-city-builder/SimCity 4/<computer name>-config-log.txt` |
+| Crash reports (the last 10) | `~/.local/state/open-city-builder/crash-<time>-<pid>.log` |
+| The launcher's choice of game folder | `~/.config/open-city-builder/launcher.json` |
+
+`$XDG_DATA_HOME`, `$XDG_STATE_HOME` and `$XDG_CONFIG_HOME` move these folders when they are set. On a Steam Deck the
+home folder is `/home/deck`.
+
+### Windows and macOS (builds in progress)
+
+| What | Windows | macOS |
+| --- | --- | --- |
+| Saved regions and cities, preferences | `Documents\SimCity 4\` | `~/Library/Application Support/Open City Builder/SimCity 4/` |
+| Plugins folder | `Documents\SimCity 4\Plugins\` | `~/Library/Application Support/Open City Builder/SimCity 4/Plugins/` |
+| Crash reports | `%LOCALAPPDATA%\Open City Builder\crashes\` (with a minidump) | `~/Library/Logs/Open City Builder/` |
+| The launcher's choice of game folder | `%APPDATA%\Open City Builder\launcher.json` | `~/Library/Application Support/Open City Builder/launcher.json` |
+
+## Mods
+
+Put mods you download by hand in your Plugins folder (above). The Network Addon Mod installs with its own installer. The
+full list of plugin folders and the built-in mods are on the [[Modding]] page.
+
+## Reporting a problem
+
+Open an issue on the repository and attach:
+
+1. the crash report, if the game crashed (the newest file in the crash report folder above),
+2. the configuration log,
+3. what you were doing, and which edition of the game you have (GOG, Steam or disc).
+
+A crash report lists the fault, a backtrace and the game's last actions before the crash.

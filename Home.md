@@ -6,6 +6,7 @@ This wiki holds the technical material. The repository README covers what the pr
 
 ## Pages
 
+- [[Playing the Game]]: what you need, installing (including the Steam Deck), the first start, where your files and logs are, and what to send with a bug report.
 - [[Building on Linux]]: dependencies, build scripts, running against your game folder.
 - [[Architecture]]: how the native game is put together.
 - [[Graphics Settings]]: the Graphic Options dialog and the rules file behind it.
