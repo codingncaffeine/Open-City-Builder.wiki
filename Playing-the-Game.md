@@ -35,6 +35,9 @@ Start **Open City Builder** from your desktop's menu (or run `open-city-builder`
 - in every Steam library, including extra library folders and a Steam Deck's SD card,
 - in the Wine prefixes of Wine, Lutris, Heroic, Bottles and PlayOnLinux, and in Heroic's GOG installs.
 
+It only looks in those launchers' own folders, only reads them, and never searches the rest of your disk. Nothing starts until
+you pick a copy.
+
 If it finds one copy, select it and press **Play**. If it finds none, press **Browse...** and pick the game's folder, the
 one that holds `SimCity_1.dat`. From then on the game starts straight away.
 
