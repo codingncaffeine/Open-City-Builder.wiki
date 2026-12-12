@@ -91,6 +91,23 @@ Open City Builder does what NAM.dll does on Windows itself, from the DLL's publi
 - With -NetCommandGenerator:on the game takes commands over TCP, as a plain line or an HTTP POST, and answers with the result. The PC build writes its port number unswapped, so it listens on port 50020. Same code (0x0081e880 to 0x0081f450, 0x0081e7d0).
 - Importing Sims reads the families The Sims exported (UserData folders, Export/*.pub), takes each member's name, gender, sign and face, and lists them in MySims.dat. On Linux the game finds The Sims in the Wine prefix's registry, the way the PC build reads the Windows registry. Same code (0x0043b200, 0x0043bc40).
 
+## What the PC build runs, the port runs (phase 18)
+
+The PC build and the port were run through the same scenarios with function coverage on; each function the PC build ran
+and the port did not was traced to its caller in the PC code. The ones that were gaps:
+
+- Every random number the game draws comes from the same generator as the PC build's C runtime (seed 1, multiplier
+  0x343fd, increment 0x269ec3, results 0 to 32767). Same code (0x009efb9f).
+- Ambience scores read their "version 7" line the way the PC build splits it, so the ambience music layer plays. Same code (0x0094606f).
+- The configuration log `<computer name>-config-log.txt` is written at start-up with the same sections and lines as the
+  PC build's (machine information, rules applied with their options, Graphic Options, render properties), CR LF line ends. Same code (0x007d18e0, 0x007cef40, 0x007d10b0, 0x007ce260, 0x009306de).
+- Particles meet the terrain below the altitude of the nearest grid vertex, which is 0 outside the city. Same code (0x005b8dc0, 0x00741420).
+- The high-wealth decay of residential buildings reads the diffused pollution values, not the pollution sources. Same code (0x006f7ff0, 0x006e37e0).
+- Still effect models flagged for lighting take the time of day's vertex colors. Same code (0x005add50, 0x00803e10).
+- Hit track players refresh volume and pan at the end of every patch update. Same code (0x0093b9ae).
+- The city-planning advisor computes the same 17 variables the PC build's does. Same code (0x00412530).
+- Plugins load in the PC build's order: a folder's files, then its subfolders. Same code (0x0097e92d, 0x0091bd88).
+
 ## Every PC function accounted for
 
 All 14,711 functions of the PC build that carry no name have been identified and tied to the port's code, or answered with a reason. How that was done is on [[Identifying Functions]].
