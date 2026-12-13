@@ -71,6 +71,18 @@ folder. **Change...** picks another folder with your system's folder picker and 
 folder from its next start. When the new folder has no regions yet, **Copy My Files There** copies everything from the old
 one (files already in the new folder are kept, and the old folder is left as it was).
 
+### Autosaves
+
+With **Auto Save** on in the game's Play Options, the game saves the city you are playing every few minutes of play (not while
+the game is paused or a mouse button is held). Each autosave is a file of its own in the `Autosaves` folder of the save
+folder, one folder per region, named after the city and the time it was made; the last five of every city are kept. Your own
+saves are never written over: leaving a city without saving still leaves it as you last saved it.
+
+To go back to an autosave, open the launcher window and press **Autosaves...**. It lists the autosaves, newest first. Choose
+one and press **Restore** twice: the autosave becomes the city's save, and the save it replaces is kept in the same list
+(marked as your save), so a restore can be undone the same way. Restore with the game closed. A city renamed or deleted since
+the autosave is not restored, since that would put a second city on its region tile.
+
 If the game stops with an error while starting, the launcher window comes back and shows the end of the session log. After a
 crash, the next start opens the launcher with a note about it instead of starting the game again.
 
@@ -82,6 +94,7 @@ The save folder is the default below unless you chose another one in the launche
 | --- | --- |
 | Saved regions and cities, preferences | `~/.local/share/open-city-builder/SimCity 4/` |
 | Your Plugins folder (mods) | `~/.local/share/open-city-builder/SimCity 4/Plugins/` |
+| Autosaves (the last five of every city) | `~/.local/share/open-city-builder/SimCity 4/Autosaves/<region>/` |
 | Configuration log (hardware, the rules applied, the options) | `~/.local/share/open-city-builder/SimCity 4/<computer name>-config-log.txt` |
 | Crash reports (the last 10) | `~/.local/state/open-city-builder/crash-<time>-<pid>.log` |
 | Session logs (the last 10) | `~/.local/state/open-city-builder/logs/session-<date>-<time>.log` |
@@ -91,12 +104,13 @@ The save folder is the default below unless you chose another one in the launche
 `$XDG_DATA_HOME`, `$XDG_STATE_HOME` and `$XDG_CONFIG_HOME` move these folders when they are set. On a Steam Deck the
 home folder is `/home/deck`.
 
-### Windows and macOS (macOS build in progress)
+### Windows and macOS
 
 | What | Windows | macOS |
 | --- | --- | --- |
 | Saved regions and cities, preferences | `Documents\SimCity 4\` | `~/Library/Application Support/Open City Builder/SimCity 4/` |
 | Plugins folder | `Documents\SimCity 4\Plugins\` | `~/Library/Application Support/Open City Builder/SimCity 4/Plugins/` |
+| Autosaves | `Documents\SimCity 4\Autosaves\<region>\` | `~/Library/Application Support/Open City Builder/SimCity 4/Autosaves/<region>/` |
 | Crash reports | `%LOCALAPPDATA%\Open City Builder\crashes\` (with a minidump) | `~/Library/Logs/Open City Builder/` |
 | Session logs | `%LOCALAPPDATA%\Open City Builder\logs\` | `~/Library/Logs/Open City Builder/logs/` |
 | Open City Builder's own settings (built-in mods, auto save, display mode) | `%APPDATA%\Open City Builder\` | `~/Library/Application Support/Open City Builder/` |
