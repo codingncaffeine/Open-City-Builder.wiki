@@ -60,12 +60,23 @@ one that holds `SimCity_1.dat`. From then on the game starts straight away.
 
 The launcher uses the game's own dialog fonts, read from your copy, so it looks like the game's dialogs.
 
-### Changing the game folder
+### Changing the game folder or the save folder
 
-Run `open-city-builder --choose-game`, or right click Open City Builder in your desktop menu and choose **Choose Game
-Folder**. The launcher opens again with every copy it finds.
+Open the launcher window: right click Open City Builder in your desktop menu and choose **Game and Save Folders**, use the
+**Open City Builder Folders** entry in the Windows Start menu, or run `open-city-builder --choose-game`. The launcher opens
+with every copy it finds.
+
+The **Saves** row shows where your regions, cities, plug-ins and the game's settings are kept; its tooltip shows the default
+folder. **Change...** picks another folder with your system's folder picker and **Default** goes back. The game uses the new
+folder from its next start. When the new folder has no regions yet, **Copy My Files There** copies everything from the old
+one (files already in the new folder are kept, and the old folder is left as it was).
+
+If the game stops with an error while starting, the launcher window comes back and shows the end of the session log. After a
+crash, the next start opens the launcher with a note about it instead of starting the game again.
 
 ## Where your files are
+
+The save folder is the default below unless you chose another one in the launcher.
 
 | What | Where |
 | --- | --- |
@@ -74,12 +85,13 @@ Folder**. The launcher opens again with every copy it finds.
 | Configuration log (hardware, the rules applied, the options) | `~/.local/share/open-city-builder/SimCity 4/<computer name>-config-log.txt` |
 | Crash reports (the last 10) | `~/.local/state/open-city-builder/crash-<time>-<pid>.log` |
 | Session logs (the last 10) | `~/.local/state/open-city-builder/logs/session-<date>-<time>.log` |
-| The launcher's choice of game folder | `~/.config/open-city-builder/launcher.json` |
+| Open City Builder's own settings (built-in mods, auto save, display mode) | `~/.local/share/open-city-builder/` |
+| The launcher's choice of game and save folder | `~/.config/open-city-builder/launcher.json` |
 
 `$XDG_DATA_HOME`, `$XDG_STATE_HOME` and `$XDG_CONFIG_HOME` move these folders when they are set. On a Steam Deck the
 home folder is `/home/deck`.
 
-### Windows and macOS (builds in progress)
+### Windows and macOS (macOS build in progress)
 
 | What | Windows | macOS |
 | --- | --- | --- |
@@ -87,7 +99,10 @@ home folder is `/home/deck`.
 | Plugins folder | `Documents\SimCity 4\Plugins\` | `~/Library/Application Support/Open City Builder/SimCity 4/Plugins/` |
 | Crash reports | `%LOCALAPPDATA%\Open City Builder\crashes\` (with a minidump) | `~/Library/Logs/Open City Builder/` |
 | Session logs | `%LOCALAPPDATA%\Open City Builder\logs\` | `~/Library/Logs/Open City Builder/logs/` |
-| The launcher's choice of game folder | `%APPDATA%\Open City Builder\launcher.json` | `~/Library/Application Support/Open City Builder/launcher.json` |
+| Open City Builder's own settings (built-in mods, auto save, display mode) | `%APPDATA%\Open City Builder\` | `~/Library/Application Support/Open City Builder/` |
+| The launcher's choice of game and save folder | `%APPDATA%\Open City Builder\launcher.json` | `~/Library/Application Support/Open City Builder/launcher.json` |
+
+On Windows the default save folder is the one the PC release uses, so its regions and cities show up as they are.
 
 ## Mods
 
@@ -96,13 +111,15 @@ full list of plugin folders and the built-in mods are on the [[Modding]] page.
 
 ## Reporting a problem
 
-Open an issue on the repository and attach the files below. The launcher's **Logs Folder** button opens the folder they are in; on
-Linux it is hidden, so in a file manager turn on hidden files (Ctrl+H in Dolphin) and open `.local/state/open-city-builder`.
+Open an issue on the repository. In the launcher, **Diagnostics...** saves the session logs, crash reports and the
+configuration log in one zip, with your user name, computer name and home folder replaced; attach that zip, and say what you
+were doing and which edition of the game you have (GOG, Steam or disc). Without the launcher window, `open-city-builder
+--diagnostics FILE.zip` writes the same zip.
 
-Attach:
+The launcher's **Logs Folder** button opens the folder the logs are in; on Linux it is hidden, so in a file manager turn on
+hidden files (Ctrl+H in Dolphin) and open `.local/state/open-city-builder`.
 
-1. the crash report, if the game crashed (the newest file in the crash report folder above),
-2. the newest session log (everything the game printed in that session) and the configuration log,
-3. what you were doing, and which edition of the game you have (GOG, Steam or disc).
+A session log starts with the version, the build, the operating system, the processor, the memory and the graphics driver,
+and lists any errors the graphics driver reported.
 
 A crash report lists the fault, a backtrace and the game's last actions before the crash.
