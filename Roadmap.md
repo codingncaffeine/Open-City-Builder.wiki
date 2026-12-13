@@ -29,16 +29,24 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 9 Every resolution: any window size and an interface scale work, with the original's Graphic Options dialog. The interface windows are drawn at the screen's own resolution while the game lays them out as before, so text is rendered at its real size instead of being stretched, and lines and fills land on whole screen pixels. Pictures scaled by a fractional amount are filtered; colour-keyed and transparent edges stay where the original puts them. At an interface scale of 1 the screen is the same as before, pixel for pixel. Checked at 1728x1080, 3096x1296, 2560x1440, 3840x2160 and 3200x2000.
 - 6p Silent gaps and leaks: every service a screen or dialog asks of the native host now reports itself when no host answers it, and every test pass and the button sweep collect those reports; the ones found were wired from the PC code (the busy cursor while a dialog opens, the tokens in dialog captions, and effects that turn with the camera). A leak check opens a region, then enters a city and returns five times, and counts the live objects after each return; it found and fixed city pictures on the region screen, the restored pedestrians and cars, the simulator's agents with the fire and police stations they hold, and the growth developers. Both checks run with every test pass.
 
+- 9.5 Memory: closing a city no longer leaves memory behind (about 2 KB per city instead of 8 MB), and nothing leaks at exit; checked over 16 city visits and half a game year.
+- 10 Release: the 0.1.0 pre-release, with a .deb, an AppImage (the Steam Deck included), a tarball and an AUR package for Linux, an installer and a zip for Windows, and one universal app for Apple Silicon and Intel Macs. A launcher finds the player's own copy of the game, keeps the save folder the player chooses, restores autosaves and collects diagnostics for bug reports.
+- 11 Modding: plug-in folders load as in the PC release, and the Network Addon Mod (11a), ideas from the Colossus Addon Mod as built-in mods (11b), and the DLLs of a Colossus Addon Mod install with SC4SIM.dll (11c) work. See [[Modding]].
+- 14 Bigger maps: 512x512 cities as a built-in mod, with combining and splitting large region tiles. Out of the box the game stays as the original shipped.
+- 15 Display modes: windowed, borderless and fullscreen at any size, with resolutions that fit the screen in Graphic Options.
+- 16 Terraforming on the graphics card, and fixes found on the way to the intro movie, terrain drawing and effect particles.
+- 17 Every service the game code asks of the native layer answers as the PC build does (city names in every language among them).
+- 18 What the PC build runs, the port runs: both played the same scenarios with function coverage on, and every place where the port's path left the PC build's was followed and its gap fixed (a loaded city's pollution, lot ground leveling and others).
+- 20 Vulkan beside OpenGL on Linux and Windows, chosen in Graphic Options; macOS stays on OpenGL.
+- 21 Built-in visual effects in Graphic Options: ambient occlusion, sharpening, color grading and bloom, off by default. See [[Graphics Settings]].
+
+## In progress
+
+- 22 Linking audit: the port functions no record ties to a PC function are linked to the PC code that holds them and compared with it.
+- 23 Overloaded virtual functions: pairs taken from class tables are read again by their code, since the PC compiler orders overloads differently.
+
 ## Planned
 
-- 10 Release: a Linux tarball and AUR package, a Windows build, a macOS build, and a way to find the player's own copy of the game.
-- 11 Modding: see [[Modding]].
-- 12 Our own content set: buildings, props, textures, interface, sounds, and music of our own design, so the game can run without the original data.
-- 13 Web build: the game in the browser, with our own content or the player's files kept on their machine.
-- 14 Bigger maps: opt-in mods only, with 512x512 cities first. Out of the box the game stays as the original shipped.
-
-## Still missing in the playable build
-
-- Driving and personal sims: the mission dialog's text and status panel, chase and coverage missions, the personal-sim balloons and panels.
-- Screens: making and importing regions, and a few cheats.
-- Display: text is soft at fractional interface scales.
+- 12 Easy modding: replacing or adding buildings, props and textures for each growth stage from a model, a picture and a short text file, with every step documented.
+- 13 Web build: the game in the browser, with the player's files kept on their machine.
+- 19 The simulation on its own thread.

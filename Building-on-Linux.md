@@ -9,6 +9,7 @@ The repository holds no game data, art, sound, text, or executable code from the
 - clang with libc++
 - SDL3 (window, input, audio)
 - libepoxy (OpenGL loading)
+- the Vulkan headers, and glslang (`glslangValidator`) for the Vulkan renderer's shaders
 - FreeType
 - libpng
 - libjpeg (libjpeg-turbo)
@@ -39,4 +40,7 @@ Each test is built the way the game is (clang, libc++) with AddressSanitizer, Un
 
 ## Windows and macOS
 
-Only Linux is built today. Windows and macOS builds are planned (see [[Roadmap]], phase 10).
+- Windows is cross-built from Linux: `packaging/build-windows-release.sh VERSION` builds the game with llvm-mingw in a
+  container and makes the installer and the zip. It needs podman only.
+- macOS is built on a Mac: `packaging/build-macos-release.sh VERSION` makes the universal app (Apple Silicon and Intel)
+  and the .dmg; its header lists what to install first. The `macos-release` GitHub workflow runs the same script.

@@ -1,6 +1,6 @@
 # Modding
 
-Modding is under way (phase 11). Open City Builder reads the same plugin files as the original game, and it also has built-in versions of popular mods that you switch on in the game.
+Open City Builder reads the same plugin files as the original game, and it also has built-in versions of popular mods that you switch on in the game.
 
 ## Plugin folders
 
@@ -43,9 +43,7 @@ The typed cheat codes of the original keep working.
 - Import your own buildings and props from open formats, and a mod manager.
 - Developer tools carried over from earlier phases: a lot editor, a property view, a Lua console, and debug displays.
 
-Related plans:
-
-- Phase 12 builds a content set of our own, so the game can run without the original data.
-- Phase 14 adds bigger maps as an opt-in mod; 512x512 cities come first.
+Related plans: phase 12 makes replacing or adding buildings, props and textures easy, from a model, a picture and a
+short text file, with every step documented. Bigger maps (512x512 cities) are already a built-in mod.
 
 The text-based rules the game already reads, such as the Graphic Options rules, are described in [[Graphics Settings]]. See the [[Roadmap]] for the order of the work.
