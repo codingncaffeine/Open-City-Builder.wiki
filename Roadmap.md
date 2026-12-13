@@ -50,3 +50,5 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 12 Easy modding: replacing or adding buildings, props and textures for each growth stage from a model, a picture and a short text file, with every step documented.
 - 13 Web build: the game in the browser, with the player's files kept on their machine.
 - 19 The simulation on its own thread.
+- 24 1024x1024 cities, as a built-in mod beside the 512x512 one (players asked for it after the pre-release).
+- 25 Free cloud saves: regions and cities that follow the player between computers.
