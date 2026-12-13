@@ -12,12 +12,20 @@ Plugin files (`.dat`, `.SC4Lot`, `.SC4Desc`, `.SC4Model` and the other database 
 
 Put mods you download by hand in the third folder. It is always writable, Steam's "verify integrity of game files" never touches it, and it keeps your mods apart from the game's own files. On a Steam Deck it is `/home/deck/.local/share/open-city-builder/SimCity 4/Plugins`, the same for the AppImage and for any other Linux install.
 
-Open City Builder never creates the second folder. Windows DLL mods do not load; the ones people use most are being written as built-in mods instead.
+Open City Builder never creates the second folder.
 
-### Windows and macOS (builds in progress)
+### Windows and macOS
 
 - Windows: `Plugins` in the game folder, then `Documents\SimCity 4\Plugins`, the folder the original game uses, so an existing mod collection loads as it is.
 - macOS: `Plugins` in the game folder, then `~/Library/Application Support/Open City Builder/SimCity 4/Plugins`.
+
+## DLL mods
+
+Windows DLL mods are not loaded as code. The game carries the behavior of the popular ones itself, and switches it on when
+you put the DLL file where its instructions say, at the top level of a Plugins folder, the same as on Windows: `NAM.dll`
+(the Network Addon Mod), `SC4SIM.dll` with its `SC4SIM.ini` (the Colossus Addon Mod), `memo.submenus.dll`,
+`memo.transparent-texture-fix.dll`, `memo.lua-sandbox.dll`, `SC4QueryUIHooks.dll`, `_SC4LuaExtensions.dll` and
+`CustomBudgetDepartments.dll`. Other DLLs are ignored. Without any of these files the game plays as the retail one.
 
 ## The Network Addon Mod
 
@@ -31,8 +39,7 @@ The typed cheat codes of the original keep working.
 
 ## Planned
 
-- Native versions of the Network Addon Mod's DLL features.
-- Ideas from the Colossus Addon Mod as built-in mods.
+- More built-in mods; see [[Roadmap]].
 - Import your own buildings and props from open formats, and a mod manager.
 - Developer tools carried over from earlier phases: a lot editor, a property view, a Lua console, and debug displays.
 
