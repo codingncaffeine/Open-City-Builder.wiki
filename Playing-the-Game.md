@@ -56,6 +56,7 @@ Folder**. The launcher opens again with every copy it finds.
 | Your Plugins folder (mods) | `~/.local/share/open-city-builder/SimCity 4/Plugins/` |
 | Configuration log (hardware, the rules applied, the options) | `~/.local/share/open-city-builder/SimCity 4/<computer name>-config-log.txt` |
 | Crash reports (the last 10) | `~/.local/state/open-city-builder/crash-<time>-<pid>.log` |
+| Session logs (the last 10) | `~/.local/state/open-city-builder/logs/session-<date>-<time>.log` |
 | The launcher's choice of game folder | `~/.config/open-city-builder/launcher.json` |
 
 `$XDG_DATA_HOME`, `$XDG_STATE_HOME` and `$XDG_CONFIG_HOME` move these folders when they are set. On a Steam Deck the
@@ -68,6 +69,7 @@ home folder is `/home/deck`.
 | Saved regions and cities, preferences | `Documents\SimCity 4\` | `~/Library/Application Support/Open City Builder/SimCity 4/` |
 | Plugins folder | `Documents\SimCity 4\Plugins\` | `~/Library/Application Support/Open City Builder/SimCity 4/Plugins/` |
 | Crash reports | `%LOCALAPPDATA%\Open City Builder\crashes\` (with a minidump) | `~/Library/Logs/Open City Builder/` |
+| Session logs | `%LOCALAPPDATA%\Open City Builder\logs\` | `~/Library/Logs/Open City Builder/logs/` |
 | The launcher's choice of game folder | `%APPDATA%\Open City Builder\launcher.json` | `~/Library/Application Support/Open City Builder/launcher.json` |
 
 ## Mods
@@ -77,10 +79,13 @@ full list of plugin folders and the built-in mods are on the [[Modding]] page.
 
 ## Reporting a problem
 
-Open an issue on the repository and attach:
+Open an issue on the repository and attach the files below. The launcher's **Logs Folder** button opens the folder they are in; on
+Linux it is hidden, so in a file manager turn on hidden files (Ctrl+H in Dolphin) and open `.local/state/open-city-builder`.
+
+Attach:
 
 1. the crash report, if the game crashed (the newest file in the crash report folder above),
-2. the configuration log,
+2. the newest session log (everything the game printed in that session) and the configuration log,
 3. what you were doing, and which edition of the game you have (GOG, Steam or disc).
 
 A crash report lists the fault, a backtrace and the game's last actions before the crash.
