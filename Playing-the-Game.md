@@ -28,6 +28,23 @@ To build it yourself instead, see [[Building on Linux]].
 3. To play in Game Mode, add the AppImage to Steam as a non-Steam game (Steam, Games, "Add a Non-Steam Game to My
    Library").
 
+### Controls in Game Mode
+
+In Desktop Mode the trackpads work as the mouse. In Game Mode, Steam gives the game a gamepad layout, so pick the mouse
+template once:
+
+1. Select Open City Builder in your library, without starting it.
+2. Select the controller button on the right side, next to the cog.
+3. Press **B**. The template list opens.
+4. Pick **Keyboard (WASD) and Mouse**.
+5. Back out of the settings and play.
+
+With that template:
+
+- the right trackpad is the mouse,
+- the right trigger is the left click and the left trigger is the right click,
+- the left trackpad is the scroll wheel: it zooms in and out.
+
 ## The first start
 
 Start **Open City Builder** from your desktop's menu (or run `open-city-builder`). The launcher looks for your copy:
