@@ -29,6 +29,6 @@ Kits that start the game run on a private display with an isolated session bus a
 
 ## The gate
 
-When a phase is complete, one gate script runs everything: all unit tests, all fault plants, and every kit in the kit list. It takes about fifteen minutes and its exit code is the verdict. Work is pushed only after the gate passes. Failures the gate finds are fixed in the code, not rerun until they pass.
+When a phase is complete, one gate script runs everything: all unit tests, all fault plants, and every kit in the kit list. It takes about half an hour and its exit code is the verdict. Work is pushed only after the gate passes. Failures the gate finds are fixed in the code, not rerun until they pass.
 
 CI builds the project with a modern compiler on each push.
