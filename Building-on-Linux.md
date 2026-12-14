@@ -2,7 +2,7 @@
 
 ## You need your own copy
 
-The repository holds no game data, art, sound, text, or executable code from the original. To play, you need your own copy of the PC release (version 1.1.641, the current digital edition). The build reads that copy's data folder and never changes it.
+The repository holds no game data, art, sound, text, or executable code from the original. To play, you need your own copy of the PC release (version 1.1.641, the current digital edition). The build reads that copy's data folder and never changes it. The Mac edition's data is not supported.
 
 ## Dependencies
 

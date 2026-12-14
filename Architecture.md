@@ -14,9 +14,9 @@ With the table, `tools/win.sh NAME` shows the PC version of a port function, and
 
 ## Source layout
 
-- `native/src/sc4`, `gz`, `rz`, `s3d`, `lua`, `audio`, `sc4audio`, `html`, `render`: the decompiled game, one class per file. Functions carry the original's address in a comment. The original's object layouts, quirks, and bugs are kept. Where the port departs from the original, the comment says why.
+- `native/src/sc4`, `gz`, `rz`, `s3d`, `lua`, `audio`, `sc4audio`, `sndsys`, `html`, `render`: the decompiled game, one class per file. Functions carry the original's address in a comment. The original's object layouts, quirks, and bugs are kept. Where the port departs from the original, the comment says why.
 - `native/src/app`: the native host. It stands in where the original reached into its platform layer, wires the decompiled systems together, and runs the game loop.
-- `native/src/platform`: small shims for Linux.
+- `native/src/platform`: the operating system layer for Linux, Windows and macOS (file paths, system information, crash reports).
 - `native/scripts`: build scripts and unit tests.
 - `third_party/`: the open-source libraries the original was built with (STLport 4.6, Lua 5.0.2), each under its own license.
 
@@ -30,7 +30,7 @@ The original is organized around GZCOM, a component object model: classes are cr
 
 Many decompiled classes do not reach into other systems directly. They ask a host through an interface, named `I<Something>Host` (for example `IAutomatonHost`, `IVehicleHost`, `IPedestrianHost`, `ITrafficAutomatonHost`, `ITankHost`). The original wired these to concrete systems at run time. In the native game, `native/src/app` supplies the implementations (files named `Native*.cpp`).
 
-Early in the port, many seams were answered by generated placeholders that returned 0, null, or false. Phase 6f is an audit of those answers: every host override that returned a placeholder is compared against the original's code, and the ones that mattered are replaced with real logic. The audit has already fixed, among others, the demand and census host, growth, lot data, vehicle and pedestrian options, camera follow, the model maker, and the configuration rule manager behind the Graphic Options (see [[Graphics Settings]]).
+Early in the port, many seams were answered by generated placeholders that returned 0, null, or false. Phase 6f audited those answers: every host override that returned a placeholder was compared against the original's code, and the ones that mattered were replaced with real logic. Among the fixes were the demand and census host, growth, lot data, vehicle and pedestrian options, camera follow, the model maker, and the configuration rule manager behind the Graphic Options (see [[Graphics Settings]]). Phases 17 and 18 later wired every remaining host answer from the PC code.
 
 ## Platform layer
 

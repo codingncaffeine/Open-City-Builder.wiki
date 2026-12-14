@@ -7,14 +7,15 @@ what to send when something goes wrong.
 
 Your own installed copy of the original PC game, version 1.1.641 (the current digital edition): the GOG edition, the
 Steam edition, or a disc install. On Linux it is usually installed through Steam (Proton), Lutris, Heroic, Bottles or plain
-Wine; any of these works. Open City Builder only reads that copy and never changes it.
+Wine; any of these works. Open City Builder only reads that copy and never changes it. The Mac edition's data is not
+supported: on a Mac, use the Windows release from Steam or GOG.
 
 ## Installing on Linux
 
-The 0.1.0 pre-release, on the [Releases](https://github.com/codingncaffeine/Open-City-Builder/releases) page, has:
+The latest pre-release, on the [Releases](https://github.com/codingncaffeine/Open-City-Builder/releases) page, has:
 
 - the AUR package `open-city-builder-bin` (Arch and its relatives),
-- a `.deb` for Debian 12 and later and Ubuntu 22.04 and later (`sudo apt install ./open-city-builder_0.1.0_amd64.deb`),
+- a `.deb` for Debian 12 and later and Ubuntu 22.04 and later (`sudo apt install ./open-city-builder_VERSION_amd64.deb`),
 - a tarball for other distributions (unpack it anywhere and run `open-city-builder`),
 - an AppImage, one file that needs nothing installed, made for the Steam Deck.
 
@@ -22,13 +23,13 @@ To build it yourself instead, see [[Building on Linux]].
 
 ## Installing on Windows
 
-Run `open-city-builder-0.1.0-windows-x64-setup.exe`. It installs for your user only and needs no administrator rights;
+Run `open-city-builder-VERSION-windows-x64-setup.exe`. It installs for your user only and needs no administrator rights;
 it adds a Start menu entry and an "Open City Builder Folders" entry that opens the launcher window. Or extract the zip
 anywhere and run `open-city-builder.exe`. Windows 10 and 11, 64-bit.
 
 ## Installing on macOS
 
-Open `open-city-builder-0.1.0-macos-universal.dmg` and drag Open City Builder into your Applications folder. It is one universal app:
+Open `open-city-builder-VERSION-macos-universal.dmg` and drag Open City Builder into your Applications folder. It is one universal app:
 it runs natively on Apple Silicon (M1 and later) and on Intel Macs, macOS 13 and newer. The app is not notarized, so
 the first time, Control-click it and choose Open. Your copy of the game can be in a CrossOver or Whisky bottle, a Steam
 library, or any folder you pick.
@@ -62,7 +63,8 @@ With that template:
 Start **Open City Builder** from your desktop's menu (or run `open-city-builder`). The launcher looks for your copy:
 
 - in every Steam library, including extra library folders and a Steam Deck's SD card,
-- in the Wine prefixes of Wine, Lutris, Heroic, Bottles and PlayOnLinux, and in Heroic's GOG installs.
+- in the Wine prefixes of Wine, Lutris, Heroic, Bottles and PlayOnLinux, and in Heroic's GOG installs,
+- on macOS, in CrossOver and Whisky bottles too, and on Windows, in the Steam, GOG and disc install entries.
 
 It only looks in those launchers' own folders, only reads them, and never searches the rest of your disk. Nothing starts until
 you pick a copy.
