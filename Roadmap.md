@@ -39,10 +39,6 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 20 Vulkan beside OpenGL on Linux and Windows, chosen in Graphic Options; macOS stays on OpenGL.
 - 21 Built-in visual effects in Graphic Options: ambient occlusion, sharpening, color grading and bloom, off by default. See [[Graphics Settings]].
 
-## In progress
-
-- 22 Linking audit: the port functions no record ties to a PC function are linked to the PC code that holds them and compared with it.
-
 ## Planned
 
 - 11 The rest of modding: game rules edited as text, a mod manager, and the developer tools (a lot editor, a property view, a Lua console, debug displays).
