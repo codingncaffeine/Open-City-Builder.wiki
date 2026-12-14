@@ -1,6 +1,6 @@
 # Identifying Functions
 
-The PC build of the game has 14,711 functions that carry no name in any symbol source: 2.51 MB of code. This page describes how each of them was identified and tied to the native code, which tools were written for it and why, what did not work, and how the count moved. The work ran from 2026-11-30 to 2026-12-07. Every count here is a count of PC functions.
+The PC build of the game has 14,711 functions that carry no name in any symbol source: 2.51 MB of code. This page describes how each of them was identified and tied to the native code, which tools were written for it and why, what did not work, and how the count moved. The work ran from 2026-11-30 to 2026-12-07 and ended with all 14,711 answered. Every count here is a count of PC functions, and the percentages below are steps along the way, not the current state.
 
 ## What an answer is
 
@@ -80,6 +80,8 @@ Rows that turned out to have no native code at all were collected into a gap lis
 - Several native functions had been ported from a reading that the PC code contradicts, such as the order of a vector's components. The PC build decides every such question.
 
 ## The count over time
+
+How the share of answered functions grew day by day until every one was answered:
 
 | Date | Answered | Share |
 | --- | ---: | ---: |
