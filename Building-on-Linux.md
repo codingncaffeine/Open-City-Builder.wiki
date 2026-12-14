@@ -31,6 +31,8 @@ git clone --depth 1 --branch release-3.2.30 https://github.com/libsdl-org/SDL.gi
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release -DSDL_TESTS=OFF && cmake --build build && sudo cmake --install build && sudo ldconfig
 ```
 
+These steps are checked from a clean clone on Arch Linux, Debian 12 and 13, Fedora, and Ubuntu 24.04 and 26.04 by `packaging/test-source-build.sh`: each distribution's packages above, the build, the unit tests and a start of the game.
+
 ## Build and run
 
 From the repository root:
@@ -59,7 +61,7 @@ native/scripts/run_tests.sh                         # every unit test, about thr
 native/scripts/run_tests.sh sc4_zonedeveloper ...   # some of them
 ```
 
-Each test is built the way the game is (clang, libc++) with AddressSanitizer, UndefinedBehaviorSanitizer and leak detection. Shared sources compile once and the tests run in parallel; `JOBS=n` sets how many run at once (a quarter of the cores by default). Logs are written to `$TMPDIR/sc4-tests/`. See [[Testing]].
+Each test is built the way the game is (clang, libc++) with AddressSanitizer, UndefinedBehaviorSanitizer and leak detection. Shared sources compile once and the tests run in parallel; `JOBS=n` sets how many run at once (a quarter of the cores by default). Logs are written to `$TMPDIR/sc4-tests/`. On clang versions whose UndefinedBehaviorSanitizer vptr check needs type information a test does not link (clang 14, 18 and 19 among them), `run_tests.sh` detects this and builds the tests without that one check; clang 21 and newer keep it. See [[Testing]].
 
 ## Windows and macOS
 

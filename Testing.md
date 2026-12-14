@@ -10,7 +10,7 @@ Every ported piece has a unit test. `native/scripts/run_tests.sh` builds and run
 - UndefinedBehaviorSanitizer
 - leak detection
 
-A leak therefore fails a test like a wrong value does. Shared sources compile once, the tests run in parallel, and logs go to `$TMPDIR/sc4-tests/`.
+A leak therefore fails a test like a wrong value does. Shared sources compile once, the tests run in parallel, and logs go to `$TMPDIR/sc4-tests/`. On clang versions whose UndefinedBehaviorSanitizer vptr check needs type information a test does not link (clang 14, 18 and 19 among them), `run_tests.sh` detects this and builds the tests without that one check; clang 21 and newer keep it.
 
 ## Fault plants
 
