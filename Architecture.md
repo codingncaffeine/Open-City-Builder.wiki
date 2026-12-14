@@ -4,8 +4,6 @@
 
 The game code is a C++20 decompilation of the PC release, version 1.1.641, and that build is the reference for how the game behaves. Functions are compared against its disassembly. Where reading the code cannot settle a question, the original function is run in a small test harness and its output becomes the expected value of a unit test.
 
-The project got off the ground with the help of [DeSCAi4](https://github.com/CadenKalez/DeSCAi4) by CadenKalez and contributors (GPLv3); their README is kept as `native/UPSTREAM-README.md`.
-
 ## Checking against the PC build
 
 The PC executable keeps no class or function names, so the names come from a second build of the same source that kept its symbols. `tools/names/run.sh` pairs the two builds' functions by the strings and IDs they use, by their call graphs, by their class tables, and by constructors of paired classes, then pairs the calls that sit between paired calls. The pairs are kept in a locked table: a new pass only adds pairs, and where it disagrees with a kept pair the case is listed for a person to settle. Each change to the pairing is checked against pairs confirmed by hand, against every function that a unique string or ID ties to one function on each side, and against a hold-out of known pairs.
