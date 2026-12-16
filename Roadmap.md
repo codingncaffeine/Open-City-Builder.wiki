@@ -46,3 +46,4 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 13 Web build: the game in the browser, with the player's files kept on their machine.
 - 24 1024x1024 cities, as a built-in mod beside the 512x512 one (players asked for it after the pre-release).
 - 25 Free cloud saves: regions and cities that follow the player between computers.
+- 26 Staying in the city when a save fails: "Save and quit" and "Save and return to region" keep the player in the city after a failed save, instead of going on as the original game does.
