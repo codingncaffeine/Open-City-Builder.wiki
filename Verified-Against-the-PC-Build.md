@@ -52,6 +52,12 @@ Open City Builder's writer looks up the next object after each write, keeps ever
 
 The PC game was then run with the trigger players usually describe: a plugin that gives one of the game's own props (exemplar 0x69ad0000, used 118 times in the Rush Hour Tutorial) a time-of-day window, as timed-prop mods do. The city was opened, played at full speed, saved through the game's own Save button, closed and reopened, four times. The plugin was in effect: props of that kind placed during play were saved with its 8:00 to 20:00 window. The prop record was stored compressed in every save. In all four saves every object's stored checksum matched its bytes, every record's objects ran exactly to the record's end, and the object count the save lists for each of its 128 kinds matched the objects in that kind's record. Each save also opened again in the PC game. Prop pox did not appear in these runs, so this page cannot say what causes it in the PC game. Open City Builder's writer differs from the PC function only in the order described above, and the test above covers that path. Same result (both builds run).
 
+## Garbage and terrain
+
+- Recycling centers are ranked and weighted by their current recycling capacity (the center's recycling percentage times funding times its age curve), and a center without power stays in the list with no capacity. Same code (0x006e6da0, which calls 0x006e3720 three times through the simulator's table of functions).
+- Garbage goes to waste-to-energy plants before incinerators. What the plants take is counted as "converted to energy" and "incinerated", and at month end each total goes to its own last-month figure and graph. Same code (0x006e3820 and the monthly pass 0x006e7b60).
+- When the terrain resets its water depths to the sea level (a new city's terrain, a sea level change, water erosion), the surface water's own depths are reset with it. Same code (the calls to 0x0073d180 from the terrain's Create, SetSeaLevel and DoWaterErosion).
+
 ## Network Addon Mod
 
 Open City Builder does what NAM.dll does on Windows itself, from the DLL's published source, when a file named NAM.dll is in the Plugins folder. These checks compare it with the PC game running NAM 50 and the real DLL.
