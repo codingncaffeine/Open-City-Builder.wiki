@@ -52,5 +52,5 @@ The project works in numbered phases. Status is as of the latest plan update.
 
 Ideas for built-in mods that may be added later. Like the other built-in mods, each would be off by default.
 
-- Faster Cheetah: cheetah speed up to four times faster, with a speed selector on the toolbar, for cities that can keep up (suggested in #17).
-- More realistic fire damage: underground pipes and subway tunnels survive when a fire burns down the building above them. In the original game they are removed with the building (suggested in #16).
+- Faster Cheetah: cheetah speed up to four times faster, with a speed selector on the toolbar, for cities that can keep up (suggested in [issue 17](https://github.com/codingncaffeine/Open-City-Builder/issues/17)).
+- More realistic fire damage: underground pipes and subway tunnels survive when a fire burns down the building above them. In the original game they are removed with the building (suggested in [issue 16](https://github.com/codingncaffeine/Open-City-Builder/issues/16)).
