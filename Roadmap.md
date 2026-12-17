@@ -47,3 +47,10 @@ The project works in numbered phases. Status is as of the latest plan update.
 - 24 1024x1024 cities, as a built-in mod beside the 512x512 one (players asked for it after the pre-release).
 - 25 Free cloud saves: regions and cities that follow the player between computers.
 - 26 Staying in the city when a save fails: "Save and quit" and "Save and return to region" keep the player in the city after a failed save, instead of going on as the original game does.
+
+## Possible mods
+
+Ideas for built-in mods that may be added later. Like the other built-in mods, each would be off by default.
+
+- Faster Cheetah: cheetah speed up to four times faster, with a speed selector on the toolbar, for cities that can keep up (suggested in #17).
+- More realistic fire damage: underground pipes and subway tunnels survive when a fire burns down the building above them. In the original game they are removed with the building (suggested in #16).
