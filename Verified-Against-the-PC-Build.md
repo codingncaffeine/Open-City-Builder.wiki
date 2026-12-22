@@ -43,6 +43,8 @@ Together these fix the size every model has on screen at each zoom, so the city 
 - Same code: the four functions that write a building's budget settings (PC 0x00691050, 0x00691100, 0x00692d50, 0x006911d0) give the building a property of its own before writing, so the shared building description is never changed. The port does the same, and a reopened city's power plant keeps its funding.
 
 - Same code: the function that writes a save's objects (PC 0x005d3de0) writes them a class at a time, in rounds. An object that is first referenced while other objects are being written goes into a later round, which reopens its class's record and adds to the end of it: the stream open (PC 0x005d2410) moves to the record's end when its last argument is false, and starts at the beginning only for the class table. A record that was already compressed is unpacked before it is added to (PC 0x00971178, 0x0096e6f4). Each object is stored with its size and a checksum of up to its first 250,000 bytes (PC 0x005d2f60). The port does all of this the same way.
+- Same code: the police simulator reads both of its jail lists into the lists it works with and writes them back from there, and the fire and police simulators write the station list they work with, so a save lists the buildings as they are when it is made (PC 0x006e04e0, 0x006e03f0, 0x006f5850, 0x005db3c0, 0x005daff0). A jail joins the funded list only when its budget item's department exists (0x006e1db0), and a jailbreak holds its jail until it ends (0x006e1b62).
+- Same code: a crime keeps the lot it was read with (PC 0x006a05e0).
 
 ### Prop pox
 
@@ -113,6 +115,13 @@ and the port did not was traced to its caller in the PC code. The ones that were
 - Hit track players refresh volume and pan at the end of every patch update. Same code (0x0093b9ae).
 - The city-planning advisor computes the same 17 variables the PC build's does. Same code (0x00412530).
 - Plugins load in the PC build's order: a folder's files, then its subfolders. Same code (0x0097e92d, 0x0091bd88).
+- A lot base texture cell that is not on a locked lot is drawn by the terrain view with the terrain's own four vertices as they are at that draw, lit color included; outside the terrain's draw region only in a view update of reason 8. Same code (0x005e0200, 0x00752940).
+- The terrain view's overlay managers 2 and 3 are the dynamic ones, which the region view picture leaves out, and model shadows go to manager 0. Same code (0x0075c6bc, 0x004918d9).
+- The lighting manager takes the season month from the weather simulator, six months on in the southern hemisphere, and takes one off. Same code (0x007d9df0, 0x00725680).
+- A number from an advisor script is converted through a 64-bit integer whose low half is used, so ids above 0x7fffffff keep their bits. Same code (0x009eef04, called at 0x00409aad, 0x0040a963, 0x0040b7b4, 0x0040ad66).
+- The holiday snow starts on December 25. Same code (0x00593db4, 0x00593dc2).
+- Demand is not exported for a developer whose last build day is not before today. Same code (0x006a913c).
+- The funded share of a cost is multiplied in single precision, which is what the PC build sets its floating-point unit to at start-up, so 70% of 10 is 7 and not 6. Same code (0x006a9a20, 0x006ab170, 0x0045236c, 0x008929e0); the PC build's own instructions were also run natively at each precision.
 
 ## Every PC function accounted for
 
