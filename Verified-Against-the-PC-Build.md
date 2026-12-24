@@ -122,6 +122,22 @@ and the port did not was traced to its caller in the PC code. The ones that were
 - The holiday snow starts on December 25. Same code (0x00593db4, 0x00593dc2).
 - Demand isn't exported for a developer unless its last build day is earlier than today. Same code (0x006a913c).
 - The funded share of a cost is calculated in single precision, because the PC build sets its floating-point unit to single precision at startup, so 70% of 10 comes out as 7 rather than 6. Same code (0x006a9a20, 0x006ab170, 0x0045236c, 0x008929e0); the PC build's own instructions were also run natively at each precision to confirm it.
+- A welding spark on a building site draws one random coordinate along its side and then its height. Same code (0x005cfe20).
+- The toolbar's date is written by the language manager in its numeric layout, which is "3/8/19" in English. Same code (0x007ea6e0, 0x00928699); a screenshot of the PC build shows the same text.
+- Advisor popups and the budget warning ask whether a dialog is safe right now and whether popup dialogs are turned on. Same code (0x007634b5, 0x007f6396, 0x005f9000, 0x005f9090).
+- When a city has loaded, the city view goes behind the other windows of its parent and its flag 0x800 is cleared. Same code (0x007ed0f0).
+- A file copy either finishes or fails, and a move fails when another file already has the new name. Same code (0x0091a2f9, 0x0091a225).
+- Cities that fit no tile are moved to the Downloads region, a region's cities are loaded, and a city is imported in the PC build's order of steps. Same code (0x004a51c0, 0x004a6330, 0x004a7200).
+- A prop is switched on when the last of its four timers allows it and its chance draw passes, and switched off when a timer stops allowing it. A prop without a power timer gets its power bit when it is made. Same code (0x005eca50, 0x006f4013).
+- Decals and shadows are drawn with the terrain's own triangles, on land and on water. Same code (0x00735720, 0x00752b48).
+- The amount of garbage a burner takes is rounded down, and the landfill's is rounded to the nearest whole number. Same code (0x006e3905, 0x006e39c0, 0x006e3b03).
+- During a screen shake the stored picture of the city is copied from its place at rest to the shaken place. Same code (0x007c38d0, 0x007c2ac0, 0x007ca868).
+- A picture tiled over the screen is not drawn into the strips that a scroll uncovers, so they keep the old picture until the view is next drawn in full. Same code (0x007c3f80) and same result: both builds were run with the same picture and the same scroll.
+- An extended zone street places each cell of a run before its end, and then the end cell once. Same code (0x0072a596).
+- Unloading the models outside the view ends by asking the resource manager to free what is no longer used. Same code (0x00492706).
+- The three buttons of the day / night menu set the clock's mode. Same code (0x007f5154, 0x007e70c0).
+- A deposit tests the sign of the balance before it caps the result at the largest value. Same code (0x00690170).
+- Targa and GIF pictures are read the way the PC build's image library reads them, including Targa color maps and a GIF's transparent index. Same code (0x00a09be0, 0x00a09d80, 0x00a0a4a0, 0x00a0a600, 0x00a08160, 0x00a07d30, 0x00a08270, 0x00a07be0, 0x00a076b0).
 
 ## Every PC function accounted for
 
