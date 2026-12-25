@@ -138,6 +138,11 @@ and the port did not was traced to its caller in the PC code. The ones that were
 - The three buttons of the day / night menu set the clock's mode. Same code (0x007f5154, 0x007e70c0).
 - A deposit tests the sign of the balance before it caps the result at the largest value. Same code (0x00690170).
 - Targa and GIF pictures are read the way the PC build's image library reads them, including Targa color maps and a GIF's transparent index. Same code (0x00a09be0, 0x00a09d80, 0x00a0a4a0, 0x00a0a600, 0x00a08160, 0x00a07d30, 0x00a08270, 0x00a07be0, 0x00a076b0).
+- The rows of an interlaced GIF are placed by the PC build's own walk over the four passes. A row that this walk puts below the picture is dropped instead of written. Same code (0x00a07be0).
+- The models that change every frame are drawn from three sorted lists: the plain ones, nearest first and with their own sort value; then the ones that go behind them; then the ones lit from within, such as traffic lights and headlight beams. The last two lists are drawn farthest first and by depth alone. A model's depth takes half of its box as a positive amount along every axis. Same code (0x007c7830, 0x007c2eb0, 0x007c7510).
+- The ambience manager walks the occupants near the camera with its own filter of seven kinds of occupants. Same code (0x004eac8d, 0x004e8300).
+- A command of the city view reads its parameters from the first of its two parameter sets: the lot to place, and the flags of the save, region and quit commands. Same code (0x007f1c10, 0x007f53f0).
+- After a save at the closest zoom the view is one step further out, and one step in brings it back. Same code (0x005ddec0, 0x007cde60) and same result: the PC build was run, saved at the closest zoom, and its view compared before and after.
 
 ## Every PC function accounted for
 
