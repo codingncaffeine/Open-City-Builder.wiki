@@ -143,6 +143,11 @@ and the port did not was traced to its caller in the PC code. The ones that were
 - The ambience manager walks the occupants near the camera with its own filter of seven kinds of occupants. Same code (0x004eac8d, 0x004e8300).
 - A command of the city view reads its parameters from the first of its two parameter sets: the lot to place, and the flags of the save, region and quit commands. Same code (0x007f1c10, 0x007f53f0).
 - After a save at the closest zoom the view is one step further out, and one step in brings it back. Same code (0x005ddec0, 0x007cde60) and same result: the PC build was run, saved at the closest zoom, and its view compared before and after.
+- A link in an advisor's message that hands over a tool sends its command to the city view's message filter. Same code (0x0040c8b0, 0x007f3e9a).
+- When a save starts, the model maker hears about it before the city does, so the region pictures are drawn with the models meant for the farthest zoom. Same code (0x00494857, 0x0045bd3f, 0x0045b96d).
+- Accept and Cancel in the department, ordinance and neighbor deal windows are 180 by 30 pixels, and so is the frame around each of them. Same code (0x007893a5, 0x0077d33f, 0x007818b6).
+- A request to close a dialog waits in a queue until that dialog's own loop takes it, even if the request came before the loop started. Same code (0x009da84f, 0x009da88f, 0x008795bd).
+- When a followed Sim is on the road, the camera follows their car or walker. A Sim who has just moved in is followed from the start. Same code (0x00435716, 0x0043574b, 0x0042e2ae).
 
 ## Every PC function accounted for
 
